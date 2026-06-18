@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Circle Radius Animation</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 20px;
+        }
+        canvas {
+            border: 1px solid black;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Real-Time Circle Radius Control</h2>
+
+<canvas id="canvas" width="400" height="400"></canvas>
+<br><br>
+
+<label>Radius: </label>
+<input type="range" id="radius" min="10" max="150" value="50">
+
+<p id="info"></p>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const slider = document.getElementById("radius");
+const info = document.getElementById("info");
+
+function drawCircle(r) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let cx = canvas.width / 2;
+    let cy = canvas.height / 2;
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    let area = Math.PI * r * r;
+
+    info.innerHTML = `Radius = ${r} | Area = ${area.toFixed(2)}`;
+}
+
+slider.addEventListener("input", function () {
+    drawCircle(this.value);
+});
+
+// initial draw
+drawCircle(slider.value);
+</script>
+
+</body>
+</html>
